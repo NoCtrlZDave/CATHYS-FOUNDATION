@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, Heart, ArrowUpRight } from 'lucide-react'
+import { FooterFlow } from '../illustrations/AnimatedLines'
 import { org } from '../../data/siteData'
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1f112b] text-white">
-      <div className="border-b border-white/10">
+    <footer className="relative overflow-hidden bg-[#1f112b] text-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 opacity-70" aria-hidden="true">
+        <FooterFlow className="h-full w-full" />
+      </div>
+      <div className="relative border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-light">Cathys Empowerment Foundation</p>
@@ -17,7 +21,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-primary-dark font-heading text-xl">C</span>

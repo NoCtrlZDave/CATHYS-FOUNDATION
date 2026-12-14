@@ -4,6 +4,7 @@ import { ArrowRight, MapPin } from 'lucide-react'
 import { Container, PageHero, SectionHeading, Btn } from '../../components/common/Ui'
 import { Reveal } from '../../components/common/Motion'
 import { stories as fallbackStories } from '../../data/siteData'
+import { StoryQuoteAccent } from '../../components/illustrations/AnimatedLines'
 import { api } from '../../api/client'
 
 function StoryFeature({ story, index }) {
@@ -39,7 +40,8 @@ function StoryFeature({ story, index }) {
             <span>{[story.location, story.programme].filter(Boolean).join(' · ')}</span>
           </p>
 
-          <div className="mt-8 border-l-2 border-gold/50 pl-5 sm:pl-6">
+          <div className="relative mt-8 overflow-hidden border-l-2 border-gold/50 pl-5 sm:pl-6">
+            <div className="pointer-events-none absolute right-0 top-0 hidden w-36 opacity-60 sm:block" aria-hidden="true"><StoryQuoteAccent className="h-auto w-full" /></div>
             <p className="font-heading text-[1.25rem] sm:text-[1.55rem] leading-[1.75] text-ink/85">
               “{story.quote}”
             </p>

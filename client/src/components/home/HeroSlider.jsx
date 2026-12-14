@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
 import { Container } from '../common/Ui'
+import { HeroJourneyArt } from '../illustrations/AnimatedLines'
 
 const slides = [
   {
@@ -157,6 +158,9 @@ export default function HeroSlider() {
         </AnimatePresence>
 
         <Container className="relative z-10 flex min-h-[640px] sm:min-h-[720px] lg:min-h-[820px] flex-col justify-end pb-28 pt-28 sm:pb-24 sm:pt-32 lg:pb-20 lg:pt-36">
+          <div className="pointer-events-none absolute right-0 top-10 hidden w-[42%] max-w-[520px] opacity-70 lg:block xl:right-6 xl:top-8">
+            <HeroJourneyArt className="h-auto w-full" />
+          </div>
           <div className="max-w-3xl">
             <AnimatePresence initial={false} mode="wait">
               <motion.div

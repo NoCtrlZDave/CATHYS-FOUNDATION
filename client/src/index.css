@@ -68,3 +68,12 @@ p { line-height: 1.75; }
     scroll-behavior: auto !important;
   }
 }
+
+/* subtle line-flow animation for decorative SVG strokes */
+@keyframes svg-line-flow {
+  to { stroke-dashoffset: -24; }
+}
+.svg-flow-line {
+  stroke-dasharray: 4 8;
+  animation: svg-line-flow 14s linear infinite;
+}

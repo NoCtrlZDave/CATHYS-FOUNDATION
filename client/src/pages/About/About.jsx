@@ -1,5 +1,6 @@
 import { Container, PageHero, SectionHeading, Btn } from '../../components/common/Ui'
 import { Reveal, Stagger, StaggerItem } from '../../components/common/Motion'
+import { GrowthConnectionArt } from '../../components/illustrations/AnimatedLines'
 import { org, founder } from '../../data/siteData'
 import { Target, Eye, HeartHandshake, CheckCircle2 } from 'lucide-react'
 
@@ -11,7 +12,10 @@ export default function About() {
       </PageHero>
 
       <section className="py-24 sm:py-28">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
+        <Container className="relative grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="pointer-events-none absolute -left-6 top-0 hidden w-64 opacity-60 lg:block" aria-hidden="true">
+            <GrowthConnectionArt className="h-auto w-full" />
+          </div>
           <Reveal className="lg:col-span-6">
             <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Our Story</p>
             <h2 className="mt-5 font-heading text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] text-primary-dark">Building pathways to independence</h2>

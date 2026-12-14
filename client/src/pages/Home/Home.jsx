@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Calendar, ArrowUpRight, Scissors, Sparkles, Heart, 
 import { Container, SectionHeading, Btn, StatCard, Badge } from '../../components/common/Ui'
 import { Reveal, Stagger, StaggerItem } from '../../components/common/Motion'
 import HeroSlider from '../../components/home/HeroSlider'
+import { GrowthConnectionArt, ProgramIcon, StoryQuoteAccent } from '../../components/illustrations/AnimatedLines'
 import { org, projects, stats, stories as fallbackStories, events, involvement } from '../../data/siteData'
 import { api } from '../../api/client'
 
@@ -14,6 +15,7 @@ const featuredPrograms = [
   {
     slug: 'tailoring-fashion-design',
     number: '01',
+    icon: 'vocational',
     label: 'Vocational pathway',
     title: 'Vocational Skills Development',
     summary: 'Hands-on training in market-ready trades that helps young women build confidence, earn income, and create sustainable livelihoods.',
@@ -23,6 +25,8 @@ const featuredPrograms = [
   {
     slug: 'entrepreneurship',
     number: '02',
+    icon: 'entrepreneurship',
+    accentIcons: ['financial'],
     label: 'Business readiness',
     title: 'Entrepreneurship Development',
     summary: 'Practical guidance in business planning, financial literacy, and enterprise growth for women ready to build something of their own.',
@@ -32,6 +36,8 @@ const featuredPrograms = [
   {
     slug: 'mentorship-leadership',
     number: '03',
+    icon: 'mentorship',
+    accentIcons: ['leadership'],
     label: 'Guidance & growth',
     title: 'Mentorship & Leadership',
     summary: 'Supportive mentorship that strengthens voice, self-belief, and leadership so participants can navigate life and work with clarity.',
@@ -41,6 +47,7 @@ const featuredPrograms = [
   {
     slug: 'digital-skills',
     number: '04',
+    icon: 'digital',
     label: 'Future-ready skills',
     title: 'Digital Skills Training',
     summary: 'Foundational digital tools and workplace skills that open doors to modern opportunities, remote work, and online enterprise.',
@@ -50,6 +57,7 @@ const featuredPrograms = [
   {
     slug: 'mentorship-leadership',
     number: '05',
+    icon: 'lifeskills',
     label: 'Personal growth',
     title: 'Life Skills & Personal Development',
     summary: 'Practical life skills, confidence-building, and personal development that support wellbeing, resilience, and informed decision-making.',
@@ -113,7 +121,10 @@ export default function Home() {
     <>
             <HeroSlider />
       <section className="py-24 sm:py-28">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
+        <Container className="relative grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="pointer-events-none absolute -left-6 top-0 hidden w-64 opacity-60 lg:block" aria-hidden="true">
+            <GrowthConnectionArt className="h-auto w-full" />
+          </div>
           <Reveal className="lg:col-span-6">
             <div className="relative pb-10 sm:pb-0">
               <img src="https://images.pexels.com/photos/12672239/pexels-photo-12672239.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200" alt="Nigerian woman tailoring at a sewing machine in a training setting" className="aspect-[4/5] w-full object-cover" />
@@ -188,7 +199,13 @@ export default function Home() {
                     </div>
                   </Link>
 
-                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-12">
+                  <div className="relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-12">
+                    <div className="pointer-events-none absolute right-4 top-4 hidden items-center gap-1 opacity-80 sm:flex lg:right-8 lg:top-8" aria-hidden="true">
+                      <div className="h-12 w-12 lg:h-16 lg:w-16"><ProgramIcon kind={p.icon} className="h-full w-full" /></div>
+                      {(p.accentIcons || []).map((extra) => (
+                        <div key={extra} className="h-10 w-10 opacity-70 lg:h-14 lg:w-14"><ProgramIcon kind={extra} className="h-full w-full" /></div>
+                      ))}
+                    </div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">{p.label}</p>
                     <h3 className="mt-4 font-heading text-[1.85rem] sm:text-[2.2rem] lg:text-[2.5rem] leading-[1.1] text-primary-dark">
                       {p.title}
@@ -289,7 +306,10 @@ export default function Home() {
                 </Reveal>
               ))}
               <Reveal delay={0.12}>
-                <div className="border border-[#ddd2c2] bg-primary p-7 sm:p-8 text-cream">
+                <div className="relative overflow-hidden border border-[#ddd2c2] bg-primary p-7 sm:p-8 text-cream">
+                  <div className="pointer-events-none absolute -right-6 -top-4 hidden w-40 opacity-70 sm:block" aria-hidden="true">
+                    <StoryQuoteAccent className="h-auto w-full" />
+                  </div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">The heart of our work</p>
                   <p className="mt-4 font-heading text-[1.7rem] leading-[1.25] text-white">
                     When a woman has the right support, her progress reaches far beyond herself.
