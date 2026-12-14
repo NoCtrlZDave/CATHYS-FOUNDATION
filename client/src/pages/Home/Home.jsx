@@ -1,17 +1,113 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Calendar, Quote, ArrowUpRight, Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users, HandHeart, Handshake, GraduationCap, Gift } from 'lucide-react'
+import { ArrowRight, MapPin, Calendar, ArrowUpRight, Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users, HandHeart, Handshake, GraduationCap } from 'lucide-react'
 import { Container, SectionHeading, Btn, StatCard, Badge } from '../../components/common/Ui'
 import { Reveal, Stagger, StaggerItem } from '../../components/common/Motion'
-import { org, programmes, projects, stats, stories as fallbackStories, events, involvement } from '../../data/siteData'
+import { org, projects, stats, stories as fallbackStories, events, involvement } from '../../data/siteData'
 import { api } from '../../api/client'
 
 const iconMap = { Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users, HandHeart, Gift: Heart, Handshake, GraduationCap }
 function Icon({ name, className }) { const I = iconMap[name] || Sparkles; return <I className={className} strokeWidth={1.5} /> }
 
+const featuredPrograms = [
+  {
+    slug: 'tailoring-fashion-design',
+    number: '01',
+    label: 'Vocational pathway',
+    title: 'Vocational Skills Development',
+    summary: 'Hands-on training in market-ready trades that helps young women build confidence, earn income, and create sustainable livelihoods.',
+    image: 'https://images.pexels.com/photos/12672239/pexels-photo-12672239.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200',
+    alt: 'Nigerian woman learning tailoring at a sewing machine',
+  },
+  {
+    slug: 'entrepreneurship',
+    number: '02',
+    label: 'Business readiness',
+    title: 'Entrepreneurship Development',
+    summary: 'Practical guidance in business planning, financial literacy, and enterprise growth for women ready to build something of their own.',
+    image: 'https://images.pexels.com/photos/29640442/pexels-photo-29640442.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200',
+    alt: 'African women collaborating on a business idea with a laptop',
+  },
+  {
+    slug: 'mentorship-leadership',
+    number: '03',
+    label: 'Guidance & growth',
+    title: 'Mentorship & Leadership',
+    summary: 'Supportive mentorship that strengthens voice, self-belief, and leadership so participants can navigate life and work with clarity.',
+    image: 'https://images.pexels.com/photos/34769112/pexels-photo-34769112.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200',
+    alt: 'Women in a supportive mentorship conversation',
+  },
+  {
+    slug: 'digital-skills',
+    number: '04',
+    label: 'Future-ready skills',
+    title: 'Digital Skills Training',
+    summary: 'Foundational digital tools and workplace skills that open doors to modern opportunities, remote work, and online enterprise.',
+    image: 'https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200',
+    alt: 'African woman working on a laptop during digital skills training',
+  },
+  {
+    slug: 'mentorship-leadership',
+    number: '05',
+    label: 'Personal growth',
+    title: 'Life Skills & Personal Development',
+    summary: 'Practical life skills, confidence-building, and personal development that support wellbeing, resilience, and informed decision-making.',
+    image: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200',
+    alt: 'Confident African woman representing personal growth and leadership',
+  },
+]
+
+function StoryCard({ story, featured = false }) {
+  const name = story.name || 'Programme participant'
+  const location = [story.programme, story.location].filter(Boolean).join(' · ')
+  const isPlaceholder = /representative/i.test(name)
+
+  return (
+    <article className={`group h-full ${featured ? '' : 'flex flex-col'}`}>
+      <div className={`relative overflow-hidden bg-[#d8cfc2] ${featured ? 'aspect-[4/5] sm:aspect-[5/6] lg:aspect-[4/5]' : 'aspect-[4/5]'}`}>
+        <img
+          src={story.image}
+          alt={isPlaceholder ? `${story.programme || 'Programme'} participant portrait` : `${name} portrait`}
+          className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/88 via-[#1a0f24]/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/90">{story.programme || 'CATHYS Foundation'}</p>
+          <p className={`mt-3 font-heading leading-[1.2] text-white ${featured ? 'text-[1.7rem] sm:text-[2rem]' : 'text-[1.45rem] sm:text-[1.65rem]'}`}>
+            {isPlaceholder ? 'A journey toward confidence and independence' : name}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-cream/78">{location}</p>
+        </div>
+      </div>
+
+      <div className={`${featured ? 'bg-white p-6 sm:p-8 border border-[#e8e0d5] border-t-0' : 'bg-white p-6 border border-[#e8e0d5] border-t-0 flex-1 flex flex-col'}`}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">Her story</p>
+        <p className={`mt-4 font-heading leading-[1.7] text-ink/85 ${featured ? 'text-[1.2rem] sm:text-[1.35rem]' : 'text-[1.05rem]'}`}>
+          “{story.quote}”
+        </p>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[#ece4d8] pt-5">
+          <div>
+            <p className="text-sm font-semibold text-primary-dark">{name}</p>
+            <p className="mt-1 text-[13px] text-muted">{story.location || 'Nigeria'}</p>
+          </div>
+          {story.outcome && (
+            <p className="max-w-[16rem] text-[11px] font-semibold uppercase tracking-[0.14em] leading-relaxed text-primary/80 sm:text-right">
+              {story.outcome}
+            </p>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default function Home() {
   const [stories, setStories] = useState(fallbackStories)
   useEffect(() => { api.get('/testimonials/public').then(r => { if (Array.isArray(r.data) && r.data.length) setStories(r.data) }).catch(() => {}) }, [])
+  const featuredStory = stories[0]
+  const otherStories = stories.slice(1, 3)
+
   return (
     <>
       <section className="grain relative overflow-hidden bg-[#1f112b] text-white">
@@ -51,9 +147,9 @@ export default function Home() {
       <section className="py-24 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-6">
-            <div className="relative">
+            <div className="relative pb-10 sm:pb-0">
               <img src="https://images.pexels.com/photos/12672239/pexels-photo-12672239.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200" alt="Nigerian woman tailoring at a sewing machine in a training setting" className="aspect-[4/5] w-full object-cover" />
-              <div className="absolute -bottom-6 -right-4 sm:-right-8 bg-cream p-6 sm:p-8 shadow-[0_12px_40px_rgba(40,37,45,0.08)] max-w-[17rem]">
+              <div className="absolute bottom-0 right-0 sm:-bottom-6 sm:-right-6 lg:-right-8 bg-cream p-5 sm:p-8 shadow-[0_12px_40px_rgba(40,37,45,0.08)] max-w-[15rem] sm:max-w-[17rem]">
                 <p className="font-heading text-3xl text-primary">20+</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">young women empowered through our Arochukwu programme.</p>
               </div>
@@ -91,26 +187,68 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="py-24 sm:py-28">
+      <section className="py-20 sm:py-28 bg-[#FBF8F3]">
         <Container>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading eyebrow="Our Programmes" title="Practical skills for independent futures" subtitle="Hands-on training and support across vocations that open doors to employment, entrepreneurship, and personal growth." />
-            <Reveal><Link to="/programmes" className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary hover:text-primary-dark transition-colors shrink-0">View all programmes <ArrowUpRight size={16} /></Link></Reveal>
+          <div className="max-w-2xl">
+            <Reveal>
+              <p className="eyebrow-line inline-flex items-center text-[12px] font-semibold uppercase tracking-[0.24em] text-gold">Our Programs</p>
+              <h2 className="mt-5 font-heading text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-primary-dark">
+                Practical pathways to independence
+              </h2>
+              <p className="mt-5 text-[16px] sm:text-lg leading-relaxed text-muted max-w-xl">
+                Every program is designed to meet women where they are, offering skills, support, and confidence for a more independent future.
+              </p>
+            </Reveal>
           </div>
-          <Stagger className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {programmes.map((p) => (
-              <StaggerItem key={p.slug}>
-                <Link to={`/programmes/${p.slug}`} className="group block">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cream text-primary border border-[#e8e0d5] transition-all duration-300 group-hover:bg-primary group-hover:text-cream group-hover:border-primary">
-                    <Icon name={p.icon} className="h-6 w-6" />
+
+          <div className="mt-12 sm:mt-16 space-y-10 sm:space-y-12">
+            {featuredPrograms.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.04}>
+                <article className="group grid gap-0 border border-[#e7ddd0] bg-white lg:grid-cols-12 lg:items-stretch">
+                  <Link to={`/programmes/${p.slug}`} className="relative block overflow-hidden bg-[#d8cfc2] lg:col-span-6 min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
+                    <img
+                      src={p.image}
+                      alt={p.alt}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/35 via-transparent to-transparent lg:bg-gradient-to-r" />
+                    <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
+                      <span className="inline-flex bg-white/92 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary-dark backdrop-blur-sm">
+                        {p.number} / {p.label}
+                      </span>
+                    </div>
+                  </Link>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-12">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">{p.label}</p>
+                    <h3 className="mt-4 font-heading text-[1.85rem] sm:text-[2.2rem] lg:text-[2.5rem] leading-[1.1] text-primary-dark">
+                      {p.title}
+                    </h3>
+                    <p className="mt-5 max-w-xl text-[15px] sm:text-[17px] leading-relaxed text-muted">
+                      {p.summary}
+                    </p>
+                    <div className="mt-8 flex items-center gap-4">
+                      <span className="h-px w-10 bg-gold/70" aria-hidden="true" />
+                      <Link
+                        to={`/programmes/${p.slug}`}
+                        className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary transition-colors duration-300 hover:text-primary-dark"
+                      >
+                        Explore Program
+                        <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
-                  <h3 className="mt-5 font-heading text-[1.6rem] leading-tight text-primary-dark group-hover:text-primary transition-colors">{p.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.summary}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary">Learn more <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
-                </Link>
-              </StaggerItem>
+                </article>
+              </Reveal>
             ))}
-          </Stagger>
+          </div>
+
+          <Reveal className="mt-10 sm:mt-12">
+            <Link to="/programmes" className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary hover:text-primary-dark transition-colors">
+              View all programmes <ArrowUpRight size={16} />
+            </Link>
+          </Reveal>
         </Container>
       </section>
 
@@ -150,29 +288,57 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="py-24 sm:py-28">
+      <section className="py-20 sm:py-28 bg-[#FBF8F3]">
         <Container>
-          <SectionHeading center eyebrow="Success Stories" title="Lives changed through opportunity" subtitle="When women gain skills and support, they gain the power to transform their own lives and communities." />
-          <Stagger className="mt-14 grid gap-8 md:grid-cols-3">
-            {stories.slice(0,3).map((s, i) => (
-              <StaggerItem key={s._id || i}>
-                <div className="h-full bg-cream p-8 border border-[#e8e0d5]">
-                  <Quote className="h-8 w-8 text-gold/50" strokeWidth={1.5} />
-                  <p className="mt-5 text-[17px] leading-relaxed text-ink/85 font-heading italic">"{s.quote}"</p>
-                  <div className="mt-8 flex items-center gap-4">
-                    <img src={s.image} alt={s.name ? `${s.name}, ${s.programme}` : 'Programme participant'} className="h-12 w-12 rounded-full object-cover object-top grayscale-[15%]" />
-                    <div>
-                      <p className="font-semibold text-primary-dark text-sm">{s.name}</p>
-                      <p className="text-xs text-muted mt-0.5">{s.programme} · {s.location}</p>
-                    </div>
-                  </div>
-                  <p className="mt-5 text-[12px] font-semibold tracking-wide uppercase text-gold">{s.outcome}</p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="eyebrow-line inline-flex items-center text-[12px] font-semibold uppercase tracking-[0.24em] text-gold">Success Stories</p>
+                <h2 className="mt-5 font-heading text-[clamp(2rem,7vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-primary-dark">
+                  Lives shaped by opportunity
+                </h2>
+                <p className="mt-5 max-w-2xl text-[16px] sm:text-lg leading-relaxed text-muted">
+                  Behind every programme is a woman gaining skill, confidence, and the support to build a future on her own terms.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal className="lg:col-span-5 lg:pb-2">
+              <p className="max-w-md text-[14px] leading-relaxed text-muted lg:ml-auto">
+                Every story is shared with care and dignity. Where full personal details are not yet published, we use respectful placeholders until consented stories are available.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-12 sm:mt-16 grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-7">
+              {featuredStory && <StoryCard story={featuredStory} featured />}
+            </Reveal>
+
+            <div className="lg:col-span-5 flex flex-col gap-8">
+              {otherStories.map((s, i) => (
+                <Reveal key={s._id || `${s.name}-${i}`} delay={i * 0.08}>
+                  <StoryCard story={s} />
+                </Reveal>
+              ))}
+              <Reveal delay={0.12}>
+                <div className="border border-[#ddd2c2] bg-primary p-7 sm:p-8 text-cream">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">The heart of our work</p>
+                  <p className="mt-4 font-heading text-[1.7rem] leading-[1.25] text-white">
+                    When a woman has the right support, her progress reaches far beyond herself.
+                  </p>
+                  <Link to="/success-stories" className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-gold-light hover:text-white transition-colors">
+                    Read more stories <ArrowRight size={15} />
+                  </Link>
                 </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal><p className="mt-8 text-center text-xs text-muted">* Representative story placeholders. Real beneficiary stories will be published with consent.</p></Reveal>
-          <Reveal className="mt-6 text-center"><Btn to="/success-stories" variant="outlineDark">Read More Stories</Btn></Reveal>
+              </Reveal>
+            </div>
+          </div>
+
+          <Reveal>
+            <p className="mt-10 text-[12px] leading-relaxed text-muted max-w-3xl">
+              Names and personal details shown as representative placeholders will be replaced with verified beneficiary stories and photographs shared with consent.
+            </p>
+          </Reveal>
         </Container>
       </section>
 
@@ -243,15 +409,3 @@ export default function Home() {
     </>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
