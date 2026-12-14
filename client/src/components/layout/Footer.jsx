@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-light">CATHYS Foundation</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-light">Cathys Empowerment Foundation</p>
             <h2 className="mt-3 font-heading text-3xl sm:text-4xl leading-tight">Empowering women to build independent futures.</h2>
           </div>
           <Link to="/get-involved#donate" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[13px] font-semibold tracking-wide text-primary-dark transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5">
@@ -23,7 +23,7 @@ export default function Footer() {
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-primary-dark font-heading text-xl">C</span>
             <div className="leading-none">
               <span className="block font-heading text-2xl font-semibold tracking-wide text-white">CATHYS</span>
-              <span className="mt-1 block text-[10px] tracking-[0.28em] text-cream/60 uppercase">Foundation</span>
+              <span className="mt-1 block text-[10px] tracking-[0.28em] text-cream/60 uppercase">Empowerment Foundation</span>
             </div>
           </div>
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-cream/75">{org.intro}</p>
@@ -63,7 +63,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-6 text-[13px] text-cream/50 sm:flex-row sm:px-6 lg:px-8">
-          <p>&copy; {new Date().getFullYear()} CATHYS Foundation. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Cathys Empowerment Foundation. All rights reserved.</p>
           <div className="flex gap-4">
             <Link to="/admin/login" className="hover:text-cream/80 transition-colors">Admin</Link>
             <span>Built with care for community impact.</span>

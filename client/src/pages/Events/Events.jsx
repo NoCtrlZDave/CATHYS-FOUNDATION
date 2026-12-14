@@ -81,7 +81,7 @@ export default function Events() {
                 {errors.eventSlug && <p className="mt-1.5 text-xs text-red-700">{errors.eventSlug.message}</p>}
               </div>
               <button disabled={isSubmitting} className="w-full rounded-full bg-primary px-6 py-3.5 text-[13px] font-semibold tracking-wide text-white hover:bg-primary-dark transition-all duration-300 disabled:opacity-60">{isSubmitting ? 'Submitting...' : 'Register for Event'}</button>
-              <p className="text-xs text-muted text-center leading-relaxed">By registering, you agree to be contacted by CATHYS Foundation about this event.</p>
+              <p className="text-xs text-muted text-center leading-relaxed">By registering, you agree to be contacted by CATHYS EMPOWERMENT FOUNDATION about this event.</p>
             </form>
           </Reveal>
         </Container>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin, Calendar, ArrowUpRight, Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users, HandHeart, Handshake, GraduationCap } from 'lucide-react'
 import { Container, SectionHeading, Btn, StatCard, Badge } from '../../components/common/Ui'
 import { Reveal, Stagger, StaggerItem } from '../../components/common/Motion'
+import HeroSlider from '../../components/home/HeroSlider'
 import { org, projects, stats, stories as fallbackStories, events, involvement } from '../../data/siteData'
 import { api } from '../../api/client'
 
@@ -73,7 +74,7 @@ function StoryCard({ story, featured = false }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/88 via-[#1a0f24]/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/90">{story.programme || 'CATHYS Foundation'}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/90">{story.programme || 'Cathys Empowerment Foundation'}</p>
           <p className={`mt-3 font-heading leading-[1.2] text-white ${featured ? 'text-[1.7rem] sm:text-[2rem]' : 'text-[1.45rem] sm:text-[1.65rem]'}`}>
             {isPlaceholder ? 'A journey toward confidence and independence' : name}
           </p>
@@ -110,40 +111,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="grain relative overflow-hidden bg-[#1f112b] text-white">
-        <div className="absolute inset-0">
-          <img src="https://images.pexels.com/photos/41236390/pexels-photo-41236390.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1800" alt="Nigerian tailor and apprentice working in a workshop" className="h-full w-full object-cover object-[center_30%] opacity-28" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a0f24] via-[#2a1838]/88 to-[#2a1838]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24] via-transparent to-[#1a0f24]/20" />
-        </div>
-        <Container className="relative py-24 sm:py-32 lg:py-40">
-          <div className="max-w-4xl">
-            <Reveal>
-              <p className="eyebrow-line mb-6 inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.26em] text-gold-light">CATHYS Foundation</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="font-heading text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
-                Empowering Women.
-                <span className="block text-gold-light mt-1">Transforming Lives.</span>
-                <span className="block mt-1">Building Communities.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-8 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream/82">{org.intro}</p>
-            </Reveal>
-            <Reveal delay={0.24} className="mt-10 flex flex-wrap gap-4">
-              <Btn to="/programmes" variant="gold">Explore Our Programmes <ArrowRight size={16} /></Btn>
-              <Btn to="/get-involved#donate" variant="outline">Support Our Mission</Btn>
-            </Reveal>
-          </div>
-        </Container>
-        <div className="relative border-t border-white/10 bg-[#1a0f24]/60 backdrop-blur-sm">
-          <Container className="grid grid-cols-2 gap-8 py-8 sm:grid-cols-4">
-            {stats.map((s) => <StatCard key={s.label} value={s.value} label={s.label} light />)}
-          </Container>
-        </div>
-      </section>
-
+            <HeroSlider />
       <section className="py-24 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-6">
@@ -156,7 +124,7 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="lg:col-span-6 lg:pl-6">
-            <SectionHeading eyebrow="Who We Are" title="A foundation built on compassion, dignity, and opportunity" subtitle="CATHYS Foundation is a nonprofit organisation dedicated to helping young women gain the skills, confidence, and support they need to become economically independent and thrive in their communities." />
+            <SectionHeading eyebrow="Who We Are" title="A foundation built on compassion, dignity, and opportunity" subtitle="Cathys Empowerment Foundation is a nonprofit organisation dedicated to helping young women gain the skills, confidence, and support they need to become economically independent and thrive in their communities." />
             <Reveal delay={0.1}>
               <p className="mt-6 text-muted leading-relaxed">Inspired by a lifelong commitment to serving vulnerable and underprivileged people, the foundation works across Nigeria to deliver practical vocational training, mentorship, and entrepreneurship support that creates real, lasting change.</p>
               <div className="mt-9 flex flex-wrap gap-4">
@@ -255,7 +223,7 @@ export default function Home() {
       <section className="py-24 sm:py-28 bg-cream">
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading eyebrow="Our Impact" title="Real work. Real communities." subtitle="CATHYS Foundation has already begun changing lives through community-based programmes in Abia State, Nigeria." />
+            <SectionHeading eyebrow="Our Impact" title="Real work. Real communities." subtitle="Cathys Empowerment Foundation has already begun changing lives through community-based programmes in Abia State, Nigeria." />
             <Reveal><Btn to="/impact" variant="outlineDark" className="shrink-0">View all projects</Btn></Reveal>
           </div>
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
@@ -263,7 +231,7 @@ export default function Home() {
               <Reveal key={p.title} delay={i * 0.1}>
                 <article className="group bg-white">
                   <div className="overflow-hidden">
-                    <img src={p.image} alt={`${p.title} project - CATHYS Foundation`} className="h-72 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+                    <img src={p.image} alt={`${p.title} project - Cathys Empowerment Foundation`} className="h-72 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
                   </div>
                   <div className="p-8">
                     <p className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-gold"><MapPin size={14} />{p.location}</p>
@@ -373,7 +341,7 @@ export default function Home() {
 
       <section className="py-24 sm:py-28">
         <Container>
-          <SectionHeading center eyebrow="Get Involved" title="Be part of the change" subtitle="There are many ways to support the mission of CATHYS Foundation. Every action makes a difference." />
+          <SectionHeading center eyebrow="Get Involved" title="Be part of the change" subtitle="There are many ways to support the mission of Cathys Empowerment Foundation. Every action makes a difference." />
           <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {involvement.map((item) => (
               <StaggerItem key={item.title}>

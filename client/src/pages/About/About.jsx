@@ -6,7 +6,7 @@ import { Target, Eye, HeartHandshake, CheckCircle2 } from 'lucide-react'
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="Rooted in compassion. Driven by purpose." subtitle="CATHYS Foundation exists to equip young women with the skills, confidence, and opportunities they need to build independent and fulfilling lives." image="https://images.pexels.com/photos/39425931/pexels-photo-39425931.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600">
+      <PageHero eyebrow="About Us" title="Rooted in compassion. Driven by purpose." subtitle="CATHYS EMPOWERMENT FOUNDATION exists to equip young women with the skills, confidence, and opportunities they need to build independent and fulfilling lives." image="https://images.pexels.com/photos/39425931/pexels-photo-39425931.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600">
         <Btn to="/programmes" variant="gold">Explore Our Programmes</Btn>
       </PageHero>
 
@@ -16,7 +16,7 @@ export default function About() {
             <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Our Story</p>
             <h2 className="mt-5 font-heading text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] text-primary-dark">Building pathways to independence</h2>
             <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-muted">
-              <p>CATHYS Foundation is a nonprofit organisation dedicated to the social and economic empowerment of young women. We believe that when a woman is equipped with practical skills, mentorship, and the right support, she can transform her life, uplift her family, and strengthen her community.</p>
+              <p>CATHYS EMPOWERMENT FOUNDATION is a nonprofit organisation dedicated to the social and economic empowerment of young women. We believe that when a woman is equipped with practical skills, mentorship, and the right support, she can transform her life, uplift her family, and strengthen her community.</p>
               <p>Through vocational training, entrepreneurship development, mentorship, and life-skills education, we help women move from vulnerability to confidence, from dependence to self-reliance, and from potential to purpose.</p>
               <p>Our work is grounded in real community needs and delivered through programmes in Arochukwu and Umuahia, Abia State, Nigeria.</p>
             </div>
@@ -130,7 +130,7 @@ export default function About() {
           <Reveal className="border border-[#e8e0d5] bg-[#FBF8F3] p-10 sm:p-14 text-center max-w-4xl mx-auto">
             <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Our Team</p>
             <h2 className="mt-5 font-heading text-3xl sm:text-4xl text-primary-dark">Management Team</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-muted leading-relaxed">Our management team information will be published here soon. CATHYS Foundation is committed to transparent, accountable leadership in service of our mission.</p>
+            <p className="mx-auto mt-5 max-w-2xl text-muted leading-relaxed">Our management team information will be published here soon. CATHYS EMPOWERMENT FOUNDATION is committed to transparent, accountable leadership in service of our mission.</p>
           </Reveal>
         </Container>
       </section>

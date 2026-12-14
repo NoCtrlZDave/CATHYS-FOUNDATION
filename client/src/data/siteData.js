@@ -1,9 +1,9 @@
 export const org = {
-  name: 'CATHYS FOUNDATION',
-  shortName: "CATHYS Foundation",
+  name: 'CATHYS EMPOWERMENT FOUNDATION',
+  shortName: "Cathys Empowerment Foundation",
   tagline: 'Empowering Women. Transforming Lives. Building Communities.',
   intro:
-    'CATHYS Foundation is committed to empowering young women through vocational training, entrepreneurship, mentorship and opportunities that promote economic independence, personal growth and sustainable community development.',
+    'Cathys Empowerment Foundation is committed to empowering young women through vocational training, entrepreneurship, mentorship and opportunities that promote economic independence, personal growth and sustainable community development.',
   vision:
     'To create a society where every young woman has access to the skills, opportunities, and resources needed to achieve economic independence, personal growth, and a better quality of life.',
   mission:
@@ -45,12 +45,12 @@ export const org = {
 export const founder = {
   name: 'Dr. (Mrs.) Catherine Chima-Okereke',
   nee: 'née Onyeador',
-  title: 'Founder, CATHYS Foundation',
+  title: 'Founder, Cathys Empowerment Foundation',
   role: 'NHS Consultant, United Kingdom',
   bio: [
-    'Dr. (Mrs.) Catherine Chima-Okereke (née Onyeador) is an NHS Consultant in the United Kingdom and the founder of CATHYS Foundation.',
+    'Dr. (Mrs.) Catherine Chima-Okereke (née Onyeador) is an NHS Consultant in the United Kingdom and the founder of Cathys Empowerment Foundation.',
     'Inspired by her parents, particularly her late father, Mazi Nicholas Okafor Onyeador, she has always maintained a deep interest in helping vulnerable and underprivileged people.',
-    'She participates in philanthropic activities in both the United Kingdom and Nigeria and serves as a board member of several charities in the UK. Through CATHYS Foundation, she channels this lifelong commitment into practical programmes that empower women and strengthen communities.',
+    'She participates in philanthropic activities in both the United Kingdom and Nigeria and serves as a board member of several charities in the UK. Through Cathys Empowerment Foundation, she channels this lifelong commitment into practical programmes that empower women and strengthen communities.',
   ],
   image: '',
 };
@@ -87,9 +87,9 @@ export const stories = [
 ];
 
 export const events = [
-  { slug: 'vocational-skills-workshop', title: 'Vocational Skills Workshop', date: '2026-06-15', location: 'Arochukwu, Abia State', type: 'Workshop', image: 'https://images.pexels.com/photos/38500515/pexels-photo-38500515.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200', excerpt: 'A hands-on workshop introducing young women to practical, marketable vocational skills.', description: 'Join CATHYS Foundation for a practical skills workshop designed to equip young women with income-generating vocational skills and guidance on getting started.' },
+  { slug: 'vocational-skills-workshop', title: 'Vocational Skills Workshop', date: '2026-06-15', location: 'Arochukwu, Abia State', type: 'Workshop', image: 'https://images.pexels.com/photos/38500515/pexels-photo-38500515.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200', excerpt: 'A hands-on workshop introducing young women to practical, marketable vocational skills.', description: 'Join Cathys Empowerment Foundation for a practical skills workshop designed to equip young women with income-generating vocational skills and guidance on getting started.' },
   { slug: 'entrepreneurship-seminar', title: 'Entrepreneurship & Financial Literacy Seminar', date: '2026-07-20', location: 'Umuahia, Abia State', type: 'Seminar', image: 'https://images.pexels.com/photos/30677714/pexels-photo-30677714.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200', excerpt: 'Learn the fundamentals of business planning, saving, and building a sustainable enterprise.', description: 'A seminar focused on business training, financial literacy, and the practical steps to starting and sustaining a small business.' },
-  { slug: 'community-outreach', title: 'Community Outreach & Mentorship Day', date: '2026-08-10', location: 'Amuvi, Arochukwu, Abia State', type: 'Outreach', image: 'https://images.pexels.com/photos/33107901/pexels-photo-33107901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200', excerpt: 'Mentorship, encouragement, and community connection for women and girls.', description: 'A community outreach event bringing mentorship, encouragement, and information about CATHYS Foundation programmes to women and girls in the community.' },
+  { slug: 'community-outreach', title: 'Community Outreach & Mentorship Day', date: '2026-08-10', location: 'Amuvi, Arochukwu, Abia State', type: 'Outreach', image: 'https://images.pexels.com/photos/33107901/pexels-photo-33107901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200', excerpt: 'Mentorship, encouragement, and community connection for women and girls.', description: 'A community outreach event bringing mentorship, encouragement, and information about Cathys Empowerment Foundation programmes to women and girls in the community.' },
 ];
 
 export const involvement = [

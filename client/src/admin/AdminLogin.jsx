@@ -28,7 +28,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-cream font-heading text-2xl">C</div>
-          <p className="mt-4 font-heading text-2xl text-primary-dark">CATHYS Foundation</p>
+          <p className="mt-4 font-heading text-2xl text-primary-dark">CATHYS EMPOWERMENT FOUNDATION</p>
           <p className="mt-1 text-sm text-muted">Administrative Portal</p>
         </div>
         <form onSubmit={submit} className="bg-white p-8 sm:p-10 border border-[#e8e0d5] shadow-[0_8px_30px_rgba(40,37,45,0.04)]">

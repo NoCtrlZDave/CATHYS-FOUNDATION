@@ -26,11 +26,11 @@ export default function Navbar() {
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#FBF8F3]/95 backdrop-blur-md shadow-[0_1px_0_rgba(56,32,82,0.06)]' : 'bg-[#FBF8F3]'}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3 group" aria-label="CATHYS Foundation home">
+        <Link to="/" className="flex items-center gap-3 group" aria-label="Cathys Empowerment Foundation home">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-cream font-heading text-xl transition-transform duration-300 group-hover:scale-[1.03]">C</span>
           <div className="leading-none">
             <span className="block font-heading text-[1.35rem] font-semibold tracking-wide text-primary">CATHYS</span>
-            <span className="mt-1 block text-[10px] tracking-[0.28em] text-muted uppercase">Foundation</span>
+            <span className="mt-1 block text-[10px] tracking-[0.28em] text-muted uppercase">Empowerment Foundation</span>
           </div>
         </Link>
 

@@ -85,7 +85,7 @@ export default function GetInvolved() {
       <section id="apply" className="py-24 sm:py-28 scroll-mt-24">
         <Container className="grid gap-14 lg:grid-cols-2">
           <Reveal>
-            <SectionHeading eyebrow="Apply for a Programme" title="Take the first step toward independence" subtitle="Apply for a CATHYS Foundation empowerment programme and gain practical skills, mentorship, and support for your future." />
+            <SectionHeading eyebrow="Apply for a Programme" title="Take the first step toward independence" subtitle="Apply for a CATHYS EMPOWERMENT FOUNDATION empowerment programme and gain practical skills, mentorship, and support for your future." />
             <div className="mt-10 space-y-5">
               {['Choose a programme that matches your goals.', 'Submit your application with accurate contact details.', 'Our team reviews applications and follows up.', 'Receive confirmation and next steps.'].map((t, i) => (
                 <div key={i} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/12 text-[12px] font-semibold text-[#8a6a2f]">{i+1}</span><p className="text-[15px] text-muted pt-1 leading-relaxed">{t}</p></div>
@@ -157,7 +157,7 @@ export default function GetInvolved() {
                 {['Vocational training materials and resources', 'Tools and starter support for beneficiaries', 'Workshops, mentorship, and outreach programmes', 'Sustainable community empowerment initiatives'].map(x => <li key={x} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />{x}</li>)}
               </ul>
             </div>
-            <p className="mt-6 flex items-start gap-3 text-[13px] text-muted leading-relaxed"><Shield className="h-4 w-4 text-gold shrink-0 mt-0.5" strokeWidth={1.5} /> Donations are handled through a secure payment workflow. CATHYS Foundation does not mark a donation as completed until payment is verified.</p>
+            <p className="mt-6 flex items-start gap-3 text-[13px] text-muted leading-relaxed"><Shield className="h-4 w-4 text-gold shrink-0 mt-0.5" strokeWidth={1.5} /> Donations are handled through a secure payment workflow. CATHYS EMPOWERMENT FOUNDATION does not mark a donation as completed until payment is verified.</p>
           </Reveal>
           <Reveal delay={0.1}>
             {donationMsg ? <SuccessBox title="Donation received" text={donationMsg} /> : (
@@ -193,7 +193,7 @@ export default function GetInvolved() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            {partnerRef ? <SuccessBox title="Partnership request received" text="Thank you for your interest in partnering with CATHYS Foundation. Our team will review your message and respond." refNo={partnerRef} /> : (
+            {partnerRef ? <SuccessBox title="Partnership request received" text="Thank you for your interest in partnering with CATHYS EMPOWERMENT FOUNDATION. Our team will review your message and respond." refNo={partnerRef} /> : (
               <form onSubmit={pForm.handleSubmit(submitPartner)} className="bg-white p-8 sm:p-10 border border-[#e8e0d5] space-y-5">
                 <Field label="Organisation name *" error={pForm.formState.errors.organisationName}><input {...pForm.register('organisationName')} className={input} /></Field>
                 <Field label="Contact person *" error={pForm.formState.errors.contactPerson}><input {...pForm.register('contactPerson')} className={input} /></Field>
@@ -207,7 +207,7 @@ export default function GetInvolved() {
                     {['Corporate sponsorship','Training & equipment support','Mentorship & expertise','Community outreach collaboration','Government / institutional partnership','Development partnership','Other'].map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </Field>
-                <Field label="Proposal / message *" error={pForm.formState.errors.message}><textarea {...pForm.register('message')} rows={5} className={input} placeholder="Tell us how you'd like to partner with CATHYS Foundation" /></Field>
+                <Field label="Proposal / message *" error={pForm.formState.errors.message}><textarea {...pForm.register('message')} rows={5} className={input} placeholder="Tell us how you'd like to partner with CATHYS EMPOWERMENT FOUNDATION" /></Field>
                 <button disabled={pForm.formState.isSubmitting} className="w-full rounded-full bg-primary px-6 py-3.5 text-[13px] font-semibold tracking-wide text-white hover:bg-primary-dark transition-all duration-300 disabled:opacity-60">{pForm.formState.isSubmitting ? 'Submitting...' : 'Submit Partnership Request'}</button>
               </form>
             )}

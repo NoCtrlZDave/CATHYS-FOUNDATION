@@ -20,7 +20,7 @@ const input = 'w-full rounded-lg border border-[#ddd3c6] bg-white px-4 py-3.5 te
 
 export default function Contact() {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema) })
-  const onSubmit = async (data) => { try { await api.post('/contact', data) } catch {} toast.success('Message sent. Thank you for reaching out to CATHYS Foundation.'); reset() }
+  const onSubmit = async (data) => { try { await api.post('/contact', data) } catch {} toast.success('Message sent. Thank you for reaching out to CATHYS EMPOWERMENT FOUNDATION.'); reset() }
   return (
     <>
       <PageHero eyebrow="Contact Us" title="We'd love to hear from you" subtitle="Whether you want to apply, volunteer, partner, or learn more about our work, reach out and we'll get back to you." image="https://images.pexels.com/photos/33107901/pexels-photo-33107901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" />
@@ -30,7 +30,7 @@ export default function Contact() {
             <div>
               <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Get in touch</p>
               <h2 className="mt-5 font-heading text-3xl sm:text-4xl text-primary-dark">Contact information</h2>
-              <p className="mt-5 text-[15px] text-muted leading-relaxed">Use the form or the details below to contact CATHYS Foundation. Official contact details will be published by the foundation.</p>
+              <p className="mt-5 text-[15px] text-muted leading-relaxed">Use the form or the details below to contact CATHYS EMPOWERMENT FOUNDATION. Official contact details will be published by the foundation.</p>
             </div>
             <div className="space-y-5">
               {[

@@ -6,7 +6,7 @@ import { projects, stats } from '../../data/siteData'
 export default function Impact() {
   return (
     <>
-      <PageHero eyebrow="Our Impact" title="Making a difference where it matters" subtitle="Through community-based programmes in Abia State, CATHYS Foundation is helping young women gain skills, confidence, and pathways to independence." image="https://images.pexels.com/photos/38500516/pexels-photo-38500516.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" />
+      <PageHero eyebrow="Our Impact" title="Making a difference where it matters" subtitle="Through community-based programmes in Abia State, CATHYS EMPOWERMENT FOUNDATION is helping young women gain skills, confidence, and pathways to independence." image="https://images.pexels.com/photos/38500516/pexels-photo-38500516.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600" />
 
       <section className="py-24 sm:py-28 bg-primary text-white grain relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{backgroundImage:'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize:'32px 32px'}} />
@@ -27,7 +27,7 @@ export default function Impact() {
                 <div className={`grid gap-10 lg:grid-cols-12 lg:items-center`}>
                   <div className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
                     <div className="overflow-hidden">
-                      <img src={p.image} alt={`${p.title} - CATHYS Foundation community impact`} className="w-full h-[22rem] sm:h-[28rem] object-cover" />
+                      <img src={p.image} alt={`${p.title} - CATHYS EMPOWERMENT FOUNDATION community impact`} className="w-full h-[22rem] sm:h-[28rem] object-cover" />
                     </div>
                   </div>
                   <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
@@ -63,7 +63,7 @@ export default function Impact() {
               </StaggerItem>
             ))}
           </Stagger>
-          <Reveal><p className="mt-8 text-center text-xs text-muted">Impact figures are reported by CATHYS Foundation and reflect programme outreach and activities.</p></Reveal>
+          <Reveal><p className="mt-8 text-center text-xs text-muted">Impact figures are reported by CATHYS EMPOWERMENT FOUNDATION and reflect programme outreach and activities.</p></Reveal>
         </Container>
       </section>
     </>

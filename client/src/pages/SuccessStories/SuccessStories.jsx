@@ -86,14 +86,14 @@ export default function SuccessStories() {
               <SectionHeading
                 eyebrow="Beneficiary Voices"
                 title="Real journeys, told with dignity"
-                subtitle="These stories reflect the change CATHYS Foundation works to make possible. Personal stories and photographs are shared publicly only with consent."
+                subtitle="These stories reflect the change CATHYS EMPOWERMENT FOUNDATION works to make possible. Personal stories and photographs are shared publicly only with consent."
               />
             </div>
             <Reveal className="lg:col-span-5">
               <div className="border border-[#e7ddd0] bg-white p-6 sm:p-7">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">A note on consent</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                  CATHYS Foundation obtains consent before publishing any identifiable beneficiary information, photographs, or personal stories. Representative placeholders are used where verified stories are not yet available.
+                  CATHYS EMPOWERMENT FOUNDATION obtains consent before publishing any identifiable beneficiary information, photographs, or personal stories. Representative placeholders are used where verified stories are not yet available.
                 </p>
               </div>
             </Reveal>

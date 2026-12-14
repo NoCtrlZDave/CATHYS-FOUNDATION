@@ -1,6 +1,6 @@
-# CATHYS Foundation Website
+# Cathys Empowerment Foundation Website
 
-Full-stack web application for CATHYS Foundation (nonprofit). Built per cath.md.
+Full-stack web application for Cathys Empowerment Foundation (nonprofit). Built per cath.md.
 
 ## Stack
 - **Client:** React (Vite, JS), Tailwind CSS v4, React Router, React Hook Form + Zod, TanStack Query, Axios, Lucide, Sonner, Recharts, Motion

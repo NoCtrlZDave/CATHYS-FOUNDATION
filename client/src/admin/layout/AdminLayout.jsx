@@ -23,7 +23,7 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-cream flex">
       <aside className="hidden md:flex w-64 flex-col bg-primary-dark text-white">
         <div className="px-6 py-5 border-b border-white/10">
-          <p className="font-heading text-lg text-gold-light">CATHYS Foundation</p>
+          <p className="font-heading text-lg text-gold-light">CATHYS EMPOWERMENT FOUNDATION</p>
           <p className="text-xs text-cream/60">Admin Dashboard</p>
         </div>
         <nav className="flex-1 p-3 space-y-1">

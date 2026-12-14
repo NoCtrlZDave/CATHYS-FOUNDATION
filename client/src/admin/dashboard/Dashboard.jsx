@@ -23,7 +23,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1 className="font-heading text-3xl text-primary-dark">Dashboard</h1>
-      <p className="mt-1 text-muted">Overview of CATHYS Foundation activity.</p>
+      <p className="mt-1 text-muted">Overview of CATHYS EMPOWERMENT FOUNDATION activity.</p>
       {err && <div className="mt-4 rounded-lg bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">Could not load live stats ({err}). Start the server and MongoDB to see real data.</div>}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Card label="Total Applications" value={s.applications} icon={FileText} />
