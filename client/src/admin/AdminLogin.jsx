@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { api } from '../api/client'
 
@@ -41,6 +41,11 @@ export default function AdminLogin() {
           </div>
         </form>
         <p className="mt-6 text-xs text-muted text-center">Protected area. Unauthorised access is prohibited.</p>
+        <p className="mt-4 text-center">
+          <Link to="/" className="text-sm text-primary hover:text-primary-dark underline-offset-4 hover:underline transition-colors">
+            &larr; Return to website
+          </Link>
+        </p>
       </div>
     </div>
   )

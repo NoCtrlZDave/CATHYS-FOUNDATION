@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 /**
- * TextReveal - premium headline reveal.
+ * TextReveal - premium masked headline reveal with staggered tokens.
  * modes: "words" (default) | "chars" | "lines"
- * Use for hero/section headlines. Keep body copy static for readability.
+ * trigger: "inView" (scroll pages) | "mount" (remounted/keyed blocks like hero slides)
  */
 export function TextReveal({
   as: Tag = 'span',
@@ -15,6 +15,7 @@ export function TextReveal({
   duration = 0.8,
   y = '110%',
   once = true,
+  trigger = 'inView',
 }) {
   const reduce = useReducedMotion()
   if (reduce || !text) return <Tag className={className}>{text}</Tag>
@@ -27,6 +28,7 @@ export function TextReveal({
         : String(text).split(/(\s+)/)
 
   const isSpace = (t) => /^\s+$/.test(t)
+  const mount = trigger === 'mount'
 
   return (
     <Tag className={className} aria-label={text}>
@@ -36,14 +38,15 @@ export function TextReveal({
           <span
             key={i}
             aria-hidden="true"
-            className="inline-block overflow-hidden align-[inherit] [padding-bottom:0.08em] [margin-bottom:-0.08em]"
+            className="inline-block overflow-hidden align-[inherit] [padding-bottom:0.1em] [margin-bottom:-0.1em]"
           >
             <motion.span
-              className="inline-block will-change-transform"
+              className="inline-block will-change-transform [backface-visibility:hidden]"
               initial={{ y, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once, amount: 0.6 }}
-              transition={{ duration, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
+              {...(mount
+                ? { animate: { y: 0, opacity: 1 } }
+                : { whileInView: { y: 0, opacity: 1 }, viewport: { once, amount: 0.6 } })}
+              transition={{ duration, delay: delay + i * stagger, ease: [0.22, 1, 0.36, 1] }}
             >
               {token === ' ' ? '\u00A0' : token}
             </motion.span>

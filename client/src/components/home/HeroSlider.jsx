@@ -110,15 +110,16 @@ export default function HeroSlider() {
     exit: (dir) => ({ opacity: 0, scale: 1.01, x: dir > 0 ? -30 : 30 }),
   }
 
+  // IMPORTANT: keep exit/enter subtle and non-y-shifting to avoid blank/invisible content states.
   const contentWrap = {
     enter: { opacity: 0 },
-    center: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
-    exit: { opacity: 0, transition: { duration: 0.2 } },
+    center: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
+    exit: { opacity: 0, transition: { duration: 0.18 } },
   }
   const item = {
-    enter: { opacity: 0, y: 28 },
-    center: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
-    exit: { opacity: 0, y: -12, transition: { duration: 0.25 } },
+    enter: { opacity: 0, y: 16 },
+    center: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+    exit: { opacity: 0, transition: { duration: 0.15 } },
   }
 
   return (
@@ -134,7 +135,7 @@ export default function HeroSlider() {
       onTouchEnd={onTouchEnd}
     >
       <div className="relative min-h-[640px] sm:min-h-[720px] lg:min-h-[820px]">
-        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+        <AnimatePresence initial={false} custom={direction} mode="sync">
           <motion.div
             key={slide.id}
             className="absolute inset-0"
@@ -151,6 +152,7 @@ export default function HeroSlider() {
               className={`h-full w-full object-cover ${slide.position}`}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
               draggable="false"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#140b1d] via-[#1f112b]/78 to-[#1f112b]/25 sm:via-[#1f112b]/70 sm:to-[#1f112b]/20" />
@@ -163,7 +165,7 @@ export default function HeroSlider() {
           <div className="pointer-events-none absolute right-0 top-10 hidden w-[42%] max-w-[520px] opacity-70 lg:block xl:right-6 xl:top-8">
             <HeroJourneyArt className="h-auto w-full" />
           </div>
-          <div className="max-w-3xl">
+          <div className="max-w-3xl min-h-[18rem] sm:min-h-[20rem]">
             <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={slide.id}
@@ -177,8 +179,8 @@ export default function HeroSlider() {
                   {slide.eyebrow}
                 </motion.p>
 
-                <h1 className="mt-6 font-heading text-[clamp(2.2rem,8vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white max-w-4xl">
-                  <TextReveal text={slide.title} mode="words" stagger={0.045} duration={0.85} />
+                <h1 className="mt-6 font-heading text-[clamp(2.2rem,8vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white max-w-4xl text-balance">
+                  <TextReveal text={slide.title} mode="words" trigger="mount" stagger={0.05} duration={0.85} y="112%" />
                 </h1>
 
                 <motion.p variants={reduce ? undefined : item} className="mt-6 sm:mt-8 max-w-xl text-[16px] sm:text-[19px] leading-relaxed text-cream/82">
