@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from './Motion'
+import { TextReveal } from '../premium/TextReveal'
+import { StatValue } from '../premium/CountUp'
 
 export function Container({ className = '', children, as: Tag = 'div' }) {
   return <Tag className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</Tag>
@@ -9,7 +11,9 @@ export function SectionHeading({ eyebrow, title, subtitle, center = false, light
   return (
     <Reveal className={`${center ? 'text-center mx-auto' : ''} max-w-3xl`}>
       {eyebrow && <p className={`eyebrow-line mb-4 inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] ${light ? 'text-gold-light' : 'text-gold'}`}>{eyebrow}</p>}
-      <h2 className={`font-heading text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] ${light ? 'text-white' : 'text-primary-dark'}`}>{title}</h2>
+      <h2 className={`font-heading text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] ${light ? 'text-white' : 'text-primary-dark'}`}>
+        <TextReveal text={title} mode="words" stagger={0.028} />
+      </h2>
       {subtitle && <p className={`mt-5 text-base sm:text-lg leading-relaxed ${light ? 'text-cream/85' : 'text-muted'}`}>{subtitle}</p>}
     </Reveal>
   )
@@ -23,7 +27,9 @@ export function PageHero({ eyebrow, title, subtitle, image, children }) {
       <Container className="relative py-24 sm:py-32 lg:py-36">
         <Reveal>
           {eyebrow && <p className="eyebrow-line mb-5 inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-light">{eyebrow}</p>}
-          <h1 className="max-w-4xl font-heading text-[clamp(2.4rem,6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.02em]">{title}</h1>
+          <h1 className="max-w-4xl font-heading text-[clamp(2.4rem,6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.02em]">
+            <TextReveal text={title} mode="words" stagger={0.04} />
+          </h1>
           {subtitle && <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream/85">{subtitle}</p>}
           {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
         </Reveal>
@@ -50,7 +56,9 @@ export function Btn({ to, href, variant = 'primary', children, className = '', .
 export function StatCard({ value, label, light = false }) {
   return (
     <div className="text-center">
-      <p className={`font-heading text-4xl sm:text-5xl font-semibold tracking-tight ${light ? 'text-gold-light' : 'text-primary'}`}>{value}</p>
+      <p className={`font-heading text-4xl sm:text-5xl font-semibold tracking-tight ${light ? 'text-gold-light' : 'text-primary'}`}>
+        <StatValue value={value} />
+      </p>
       <p className={`mt-3 text-sm leading-relaxed max-w-[14rem] mx-auto ${light ? 'text-cream/75' : 'text-muted'}`}>{label}</p>
     </div>
   )
@@ -74,4 +82,3 @@ export function Field({ label, error, children, hint }) {
 
 export const inputClass = 'w-full rounded-none border-0 border-b border-[#d8cfc2] bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-[#a9a29b] focus:border-primary focus:outline-none focus:ring-0 transition-colors'
 export const inputBoxClass = 'w-full rounded-lg border border-[#ddd3c6] bg-white px-4 py-3 text-[15px] text-ink placeholder:text-[#a9a29b] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all'
-

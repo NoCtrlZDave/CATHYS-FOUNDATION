@@ -7,6 +7,9 @@ import HeroSlider from '../../components/home/HeroSlider'
 import { GrowthConnectionArt, ProgramIcon, StoryQuoteAccent } from '../../components/illustrations/AnimatedLines'
 import { org, projects, stats, stories as fallbackStories, events, involvement } from '../../data/siteData'
 import { api } from '../../api/client'
+import { TextReveal } from '../../components/premium/TextReveal'
+import { InteractiveCard } from '../../components/premium/InteractiveCard'
+import { Magnetic } from '../../components/premium/Magnetic'
 
 const iconMap = { Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users, HandHeart, Gift: Heart, Handshake, GraduationCap }
 function Icon({ name, className }) { const I = iconMap[name] || Sparkles; return <I className={className} strokeWidth={1.5} /> }
@@ -68,7 +71,7 @@ const featuredPrograms = [
 
 function StoryCard({ story, featured = false }) {
   const name = story.name || 'Programme participant'
-  const location = [story.programme, story.location].filter(Boolean).join(' · ')
+  const location = [story.programme, story.location].filter(Boolean).join(' • ')
   const isPlaceholder = /representative/i.test(name)
 
   return (
@@ -93,7 +96,7 @@ function StoryCard({ story, featured = false }) {
       <div className={`${featured ? 'bg-white p-6 sm:p-8 border border-[#e8e0d5] border-t-0' : 'bg-white p-6 border border-[#e8e0d5] border-t-0 flex-1 flex flex-col'}`}>
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">Her story</p>
         <p className={`mt-4 font-heading leading-[1.7] text-ink/85 ${featured ? 'text-[1.2rem] sm:text-[1.35rem]' : 'text-[1.05rem]'}`}>
-          “{story.quote}”
+          "{story.quote}"
         </p>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[#ece4d8] pt-5">
           <div>
@@ -119,7 +122,7 @@ export default function Home() {
 
   return (
     <>
-            <HeroSlider />
+      <HeroSlider />
       <section className="py-24 sm:py-28">
         <Container className="relative grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="pointer-events-none absolute -left-6 top-0 hidden w-64 opacity-60 lg:block" aria-hidden="true">
@@ -127,7 +130,9 @@ export default function Home() {
           </div>
           <Reveal className="lg:col-span-6">
             <div className="relative pb-10 sm:pb-0">
-              <img src="https://images.pexels.com/photos/12672239/pexels-photo-12672239.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200" alt="Nigerian woman tailoring at a sewing machine in a training setting" className="aspect-[4/5] w-full object-cover" />
+              <div className="overflow-hidden">
+                <img src="https://images.pexels.com/photos/12672239/pexels-photo-12672239.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200" alt="Nigerian woman tailoring at a sewing machine in a training setting" className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] hover:scale-[1.02]" />
+              </div>
               <div className="absolute bottom-0 right-0 sm:-bottom-6 sm:-right-6 lg:-right-8 bg-cream p-5 sm:p-8 shadow-[0_12px_40px_rgba(40,37,45,0.08)] max-w-[15rem] sm:max-w-[17rem]">
                 <p className="font-heading text-3xl text-primary">20+</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">young women empowered through our Arochukwu programme.</p>
@@ -135,11 +140,17 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="lg:col-span-6 lg:pl-6">
-            <SectionHeading eyebrow="Who We Are" title="A foundation built on compassion, dignity, and opportunity" subtitle="Cathys Empowerment Foundation is a nonprofit organisation dedicated to helping young women gain the skills, confidence, and support they need to become economically independent and thrive in their communities." />
+            <Reveal>
+              <p className="eyebrow-line mb-4 inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Who We Are</p>
+              <h2 className="font-heading text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] text-primary-dark">
+                <TextReveal text="A foundation built on compassion, dignity, and opportunity" mode="words" stagger={0.03} />
+              </h2>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted">Cathys Empowerment Foundation is a nonprofit organisation dedicated to helping young women gain the skills, confidence, and support they need to become economically independent and thrive in their communities.</p>
+            </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-muted leading-relaxed">Inspired by a lifelong commitment to serving vulnerable and underprivileged people, the foundation works across Nigeria to deliver practical vocational training, mentorship, and entrepreneurship support that creates real, lasting change.</p>
               <div className="mt-9 flex flex-wrap gap-4">
-                <Btn to="/about" variant="primary" className="!text-white">Learn About Us</Btn>
+                <Magnetic strength={0.15}><Btn to="/about" variant="primary" className="!text-white">Learn About Us</Btn></Magnetic>
                 <Btn to="/impact" variant="outlineDark">See Our Impact</Btn>
               </div>
             </Reveal>
@@ -151,16 +162,16 @@ export default function Home() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
             <Reveal>
-              <div className="h-full bg-primary p-10 sm:p-12 text-white">
+              <InteractiveCard className="h-full bg-primary p-10 sm:p-12 text-white">
                 <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-light">Our Vision</p>
                 <h3 className="mt-6 font-heading text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.25] text-cream">{org.vision}</h3>
-              </div>
+              </InteractiveCard>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="h-full bg-white p-10 sm:p-12 border border-[#e8e0d5]">
+              <InteractiveCard className="h-full bg-white p-10 sm:p-12 border border-[#e8e0d5]">
                 <p className="eyebrow-line inline-flex items-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold">Our Mission</p>
                 <h3 className="mt-6 font-heading text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.25] text-primary-dark">{org.mission}</h3>
-              </div>
+              </InteractiveCard>
             </Reveal>
           </div>
         </Container>
@@ -172,7 +183,7 @@ export default function Home() {
             <Reveal>
               <p className="eyebrow-line inline-flex items-center text-[12px] font-semibold uppercase tracking-[0.24em] text-gold">Our Programs</p>
               <h2 className="mt-5 font-heading text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-primary-dark">
-                Practical pathways to independence
+                <TextReveal text="Practical pathways to independence" mode="words" stagger={0.03} />
               </h2>
               <p className="mt-5 text-[16px] sm:text-lg leading-relaxed text-muted max-w-xl">
                 Every program is designed to meet women where they are, offering skills, support, and confidence for a more independent future.
@@ -182,13 +193,13 @@ export default function Home() {
 
           <div className="mt-12 sm:mt-16 space-y-10 sm:space-y-12">
             {featuredPrograms.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.04}>
-                <article className="group grid gap-0 border border-[#e7ddd0] bg-white lg:grid-cols-12 lg:items-stretch">
+              <Reveal key={`${p.slug}-${p.number}`} delay={i * 0.04}>
+                <article className="group grid gap-0 border border-[#e7ddd0] bg-white lg:grid-cols-12 lg:items-stretch transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(40,37,45,0.06)]">
                   <Link to={`/programmes/${p.slug}`} className="relative block overflow-hidden bg-[#d8cfc2] lg:col-span-6 min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
                     <img
                       src={p.image}
                       alt={p.alt}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/35 via-transparent to-transparent lg:bg-gradient-to-r" />
@@ -214,7 +225,7 @@ export default function Home() {
                       {p.summary}
                     </p>
                     <div className="mt-8 flex items-center gap-4">
-                      <span className="h-px w-10 bg-gold/70" aria-hidden="true" />
+                      <span className="h-px w-10 bg-gold/70 transition-all duration-500 group-hover:w-14" aria-hidden="true" />
                       <Link
                         to={`/programmes/${p.slug}`}
                         className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary transition-colors duration-300 hover:text-primary-dark"
@@ -246,7 +257,7 @@ export default function Home() {
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
             {projects.slice(0, 2).map((p, i) => (
               <Reveal key={p.title} delay={i * 0.1}>
-                <article className="group bg-white">
+                <article className="group bg-white h-full">
                   <div className="overflow-hidden">
                     <img src={p.image} alt={`${p.title} project - Cathys Empowerment Foundation`} className="h-72 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
                   </div>
@@ -264,7 +275,7 @@ export default function Home() {
       </section>
 
       <section className="grain relative overflow-hidden bg-primary py-24 sm:py-28 text-white">
-        <div className="absolute inset-0 opacity-[0.07]" style={{backgroundImage:'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize:'32px 32px'}} />
+        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '32px 32px' }} />
         <Container className="relative">
           <SectionHeading center light eyebrow="Impact at a Glance" title="Growing impact, one woman at a time" subtitle="Our reported programme reach across community initiatives. Figures are presented as reported by the foundation." />
           <div className="mt-14 grid grid-cols-2 gap-10 lg:grid-cols-4">
@@ -280,7 +291,7 @@ export default function Home() {
               <Reveal>
                 <p className="eyebrow-line inline-flex items-center text-[12px] font-semibold uppercase tracking-[0.24em] text-gold">Success Stories</p>
                 <h2 className="mt-5 font-heading text-[clamp(2rem,7vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-primary-dark">
-                  Lives shaped by opportunity
+                  <TextReveal text="Lives shaped by opportunity" mode="words" stagger={0.03} />
                 </h2>
                 <p className="mt-5 max-w-2xl text-[16px] sm:text-lg leading-relaxed text-muted">
                   Behind every programme is a woman gaining skill, confidence, and the support to build a future on her own terms.
@@ -339,20 +350,22 @@ export default function Home() {
           <Stagger className="mt-14 grid gap-8 md:grid-cols-3">
             {events.map((e) => (
               <StaggerItem key={e.slug}>
-                <article className="group bg-white h-full flex flex-col border border-[#e8e0d5]">
-                  <div className="overflow-hidden">
-                    <img src={e.image} alt={`${e.title} event`} className="h-56 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="p-7 flex flex-col flex-1">
-                    <Badge>{e.type}</Badge>
-                    <h3 className="mt-4 font-heading text-2xl text-primary-dark leading-tight">{e.title}</h3>
-                    <div className="mt-4 space-y-1.5 text-[13px] text-muted">
-                      <p className="flex items-center gap-2"><Calendar size={14} className="text-gold" />{new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-                      <p className="flex items-center gap-2"><MapPin size={14} className="text-gold" />{e.location}</p>
+                <InteractiveCard className="bg-white h-full border border-[#e8e0d5]">
+                  <article className="group h-full flex flex-col">
+                    <div className="overflow-hidden">
+                      <img src={e.image} alt={`${e.title} event`} className="h-56 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
                     </div>
-                    <p className="mt-4 text-[15px] text-muted leading-relaxed flex-1">{e.excerpt}</p>
-                  </div>
-                </article>
+                    <div className="p-7 flex flex-col flex-1">
+                      <Badge>{e.type}</Badge>
+                      <h3 className="mt-4 font-heading text-2xl text-primary-dark leading-tight">{e.title}</h3>
+                      <div className="mt-4 space-y-1.5 text-[13px] text-muted">
+                        <p className="flex items-center gap-2"><Calendar size={14} className="text-gold" />{new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="flex items-center gap-2"><MapPin size={14} className="text-gold" />{e.location}</p>
+                      </div>
+                      <p className="mt-4 text-[15px] text-muted leading-relaxed flex-1">{e.excerpt}</p>
+                    </div>
+                  </article>
+                </InteractiveCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -365,12 +378,16 @@ export default function Home() {
           <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {involvement.map((item) => (
               <StaggerItem key={item.title}>
-                <div className="h-full bg-cream p-8 border border-[#e8e0d5] flex flex-col transition-transform duration-300 hover:-translate-y-1">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/8 text-primary"><Icon name={item.icon} className="h-5 w-5" /></div>
-                  <h3 className="mt-5 font-heading text-2xl text-primary-dark">{item.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted flex-1">{item.description}</p>
-                  <Link to={item.href} className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary hover:text-primary-dark">{item.cta} <ArrowRight size={14} /></Link>
-                </div>
+                <InteractiveCard className="h-full bg-cream border border-[#e8e0d5]">
+                  <div className="h-full p-8 flex flex-col">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/8 text-primary"><Icon name={item.icon} className="h-5 w-5" /></div>
+                    <h3 className="mt-5 font-heading text-2xl text-primary-dark">{item.title}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted flex-1">{item.description}</p>
+                    <Link to={item.href} className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary hover:text-primary-dark group/link">
+                      <span>{item.cta}</span> <ArrowRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-1" />
+                    </Link>
+                  </div>
+                </InteractiveCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -384,10 +401,12 @@ export default function Home() {
           <div className="max-w-3xl mx-auto text-center">
             <Reveal>
               <p className="eyebrow-line inline-flex items-center justify-center text-[13px] font-semibold uppercase tracking-[0.24em] text-gold-light">Support Our Mission</p>
-              <h2 className="mt-5 font-heading text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.1]">Your support can change a woman's future</h2>
+              <h2 className="mt-5 font-heading text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.1]">
+                <TextReveal text="Your support can change a woman's future" mode="words" stagger={0.035} />
+              </h2>
               <p className="mx-auto mt-6 max-w-2xl text-lg text-cream/80 leading-relaxed">Every donation helps us provide vocational training, tools, and mentorship to young women seeking economic independence and a better life.</p>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Btn to="/get-involved#donate" variant="gold">Make a Donation</Btn>
+                <Magnetic strength={0.15}><Btn to="/get-involved#donate" variant="gold">Make a Donation</Btn></Magnetic>
                 <Btn to="/get-involved#volunteer" variant="outline">Become a Volunteer</Btn>
               </div>
             </Reveal>

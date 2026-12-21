@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
 import { Container } from '../common/Ui'
 import { HeroJourneyArt } from '../illustrations/AnimatedLines'
+import { TextReveal } from '../premium/TextReveal'
+import { Magnetic } from '../premium/Magnetic'
 
 const slides = [
   {
@@ -175,22 +177,24 @@ export default function HeroSlider() {
                   {slide.eyebrow}
                 </motion.p>
 
-                <motion.h1 variants={reduce ? undefined : item} className="mt-6 font-heading text-[clamp(2.2rem,8vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white max-w-4xl">
-                  {slide.title}
-                </motion.h1>
+                <h1 className="mt-6 font-heading text-[clamp(2.2rem,8vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white max-w-4xl">
+                  <TextReveal text={slide.title} mode="words" stagger={0.045} duration={0.85} />
+                </h1>
 
                 <motion.p variants={reduce ? undefined : item} className="mt-6 sm:mt-8 max-w-xl text-[16px] sm:text-[19px] leading-relaxed text-cream/82">
                   {slide.description}
                 </motion.p>
 
                 <motion.div variants={reduce ? undefined : item} className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4">
-                  <Link
-                    to={slide.primary.to}
-                    className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-3.5 text-[13px] font-semibold tracking-wide text-primary-dark transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(197,161,90,0.22)]"
-                  >
-                    {slide.primary.label}
-                    <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  <Magnetic strength={0.18}>
+                    <Link
+                      to={slide.primary.to}
+                      className="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-3.5 text-[13px] font-semibold tracking-wide text-primary-dark transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(197,161,90,0.22)]"
+                    >
+                      {slide.primary.label}
+                      <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </Magnetic>
                   <Link
                     to={slide.secondary.to}
                     className="group inline-flex items-center gap-2 px-1 py-3 text-[13px] font-semibold tracking-wide text-cream/90 transition-colors duration-300 hover:text-white"

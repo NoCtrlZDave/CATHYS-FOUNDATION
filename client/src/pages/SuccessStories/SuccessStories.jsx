@@ -6,6 +6,7 @@ import { Reveal } from '../../components/common/Motion'
 import { stories as fallbackStories } from '../../data/siteData'
 import { StoryQuoteAccent } from '../../components/illustrations/AnimatedLines'
 import { api } from '../../api/client'
+import { ImageReveal } from '../../components/premium/ImageReveal'
 
 function StoryFeature({ story, index }) {
   const name = story.name || 'Programme participant'
@@ -16,13 +17,13 @@ function StoryFeature({ story, index }) {
     <Reveal>
       <article className="grid gap-0 border border-[#e7ddd0] bg-white lg:grid-cols-12">
         <div className={`relative min-h-[340px] sm:min-h-[440px] lg:min-h-[560px] bg-[#d8cfc2] lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
-          <img
+          <ImageReveal
             src={story.image}
             alt={isPlaceholder ? `${story.programme || 'Programme'} participant portrait` : `${name} portrait`}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
+            className="absolute inset-0 h-full"
+            imgClassName="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/45 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f24]/45 via-transparent to-transparent pointer-events-none" />
           <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
             <span className="inline-flex bg-white/92 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary-dark backdrop-blur-sm">
               {story.programme || 'Success Story'}
@@ -37,13 +38,13 @@ function StoryFeature({ story, index }) {
           </h2>
           <p className="mt-3 flex items-center gap-2 text-[13px] text-muted">
             <MapPin size={14} className="text-gold shrink-0" />
-            <span>{[story.location, story.programme].filter(Boolean).join(' · ')}</span>
+            <span>{[story.location, story.programme].filter(Boolean).join(' • ')}</span>
           </p>
 
           <div className="relative mt-8 overflow-hidden border-l-2 border-gold/50 pl-5 sm:pl-6">
             <div className="pointer-events-none absolute right-0 top-0 hidden w-36 opacity-60 sm:block" aria-hidden="true"><StoryQuoteAccent className="h-auto w-full" /></div>
             <p className="font-heading text-[1.25rem] sm:text-[1.55rem] leading-[1.75] text-ink/85">
-              “{story.quote}”
+              "{story.quote}"
             </p>
           </div>
 
@@ -77,7 +78,7 @@ export default function SuccessStories() {
       <PageHero
         eyebrow="Success Stories"
         title="Stories of strength, skill, and new beginnings"
-        subtitle="Every woman’s journey is different, but the heart of it is the same: the confidence that comes from being supported, equipped, and seen."
+        subtitle="Every woman's journey is different, but the heart of it is the same: the confidence that comes from being supported, equipped, and seen."
         image="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600"
       />
 

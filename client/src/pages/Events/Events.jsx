@@ -8,6 +8,8 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { api } from '../../api/client'
+import { InteractiveCard } from '../../components/premium/InteractiveCard'
+import { ImageReveal } from '../../components/premium/ImageReveal'
 
 const regSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -35,21 +37,23 @@ export default function Events() {
           <Stagger className="mt-14 grid gap-8 lg:grid-cols-3">
             {events.map((e) => (
               <StaggerItem key={e.slug}>
-                <article className="bg-white border border-[#e8e0d5] h-full flex flex-col group">
-                  <div className="overflow-hidden">
-                    <img src={e.image} alt={`${e.title} event in Nigeria`} className="h-56 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="p-7 flex flex-col flex-1">
-                    <Badge>{e.type}</Badge>
-                    <h3 className="mt-4 font-heading text-2xl text-primary-dark leading-tight">{e.title}</h3>
-                    <div className="mt-4 space-y-1.5 text-[13px] text-muted">
-                      <p className="flex items-center gap-2"><Calendar size={14} className="text-gold" />{new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-                      <p className="flex items-center gap-2"><MapPin size={14} className="text-gold" />{e.location}</p>
+                <InteractiveCard className="h-full bg-white border border-[#e8e0d5]">
+                  <article className="h-full flex flex-col group">
+                    <div className="overflow-hidden">
+                      <ImageReveal src={e.image} alt={`${e.title} event in Nigeria`} className="h-56" imgClassName="h-56 w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
                     </div>
-                    <p className="mt-4 text-[15px] text-muted leading-relaxed flex-1">{e.description}</p>
-                    <button onClick={() => { setActive(e.slug); document.getElementById('event-register')?.scrollIntoView({behavior:'smooth'}) }} className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary self-start hover:text-primary-dark transition-colors">Register for this event <ArrowRight size={14} /></button>
-                  </div>
-                </article>
+                    <div className="p-7 flex flex-col flex-1">
+                      <Badge>{e.type}</Badge>
+                      <h3 className="mt-4 font-heading text-2xl text-primary-dark leading-tight">{e.title}</h3>
+                      <div className="mt-4 space-y-1.5 text-[13px] text-muted">
+                        <p className="flex items-center gap-2"><Calendar size={14} className="text-gold" />{new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="flex items-center gap-2"><MapPin size={14} className="text-gold" />{e.location}</p>
+                      </div>
+                      <p className="mt-4 text-[15px] text-muted leading-relaxed flex-1">{e.description}</p>
+                      <button onClick={() => { setActive(e.slug); document.getElementById('event-register')?.scrollIntoView({ behavior: 'smooth' }) }} className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary self-start hover:text-primary-dark transition-colors">Register for this event <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" /></button>
+                    </div>
+                  </article>
+                </InteractiveCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -68,7 +72,7 @@ export default function Events() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-8 sm:p-10 border border-[#e8e0d5] space-y-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-8 sm:p-10 border border-[#e8e0d5] space-y-5 shadow-[0_12px_40px_rgba(40,37,45,0.04)]">
               <div><label className="block text-[13px] font-medium text-ink mb-1.5">Full name *</label><input {...register('name')} className={input} placeholder="Your full name" />{errors.name && <p className="mt-1.5 text-xs text-red-700">{errors.name.message}</p>}</div>
               <div><label className="block text-[13px] font-medium text-ink mb-1.5">Email address *</label><input type="email" {...register('email')} className={input} placeholder="you@example.com" />{errors.email && <p className="mt-1.5 text-xs text-red-700">{errors.email.message}</p>}</div>
               <div><label className="block text-[13px] font-medium text-ink mb-1.5">Phone number *</label><input {...register('phone')} className={input} placeholder="Your phone number" />{errors.phone && <p className="mt-1.5 text-xs text-red-700">{errors.phone.message}</p>}</div>
@@ -89,7 +93,3 @@ export default function Events() {
     </>
   )
 }
-
-
-
-

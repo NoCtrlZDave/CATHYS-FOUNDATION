@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -201,3 +201,4 @@ export function FooterFlow({ className = '' }) {
     </svg>
   )
 }
+

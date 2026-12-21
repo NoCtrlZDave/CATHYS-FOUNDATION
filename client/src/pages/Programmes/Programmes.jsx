@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users } from 'lucide-react'
 import { Container, PageHero, SectionHeading, Badge } from '../../components/common/Ui'
 import { Reveal, Stagger, StaggerItem } from '../../components/common/Motion'
 import { programmes } from '../../data/siteData'
+import { ArrowRight, Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { InteractiveCard } from '../../components/premium/InteractiveCard'
+import { ImageReveal } from '../../components/premium/ImageReveal'
 
 const iconMap = { Scissors, Sparkles, Heart, ChefHat, Palette, Monitor, TrendingUp, Users }
 function Icon({ name, className }) { const I = iconMap[name] || Sparkles; return <I className={className} strokeWidth={1.5} /> }
@@ -18,20 +20,22 @@ export default function Programmes() {
           <Stagger className="mt-14 grid gap-8 md:grid-cols-2">
             {programmes.map((p) => (
               <StaggerItem key={p.slug}>
-                <Link to={`/programmes/${p.slug}`} className="group grid sm:grid-cols-[42%_1fr] bg-white border border-[#e8e0d5] h-full overflow-hidden">
-                  <div className="overflow-hidden min-h-[16rem]">
-                    <img src={p.image} alt={`${p.title} programme in Nigeria`} className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="p-7 sm:p-8 flex flex-col">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-cream text-primary border border-[#e8e0d5]"><Icon name={p.icon} className="h-5 w-5" /></div>
-                      <Badge tone="green">{p.status}</Badge>
+                <InteractiveCard className="h-full bg-white border border-[#e8e0d5]">
+                  <Link to={`/programmes/${p.slug}`} className="group grid sm:grid-cols-[42%_1fr] h-full overflow-hidden">
+                    <div className="min-h-[16rem]">
+                      <ImageReveal src={p.image} alt={`${p.title} programme in Nigeria`} className="h-full" imgClassName="h-full min-h-[16rem] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
                     </div>
-                    <h3 className="mt-5 font-heading text-2xl text-primary-dark leading-tight group-hover:text-primary transition-colors">{p.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-muted flex-1">{p.summary}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary">View programme <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
-                  </div>
-                </Link>
+                    <div className="p-7 sm:p-8 flex flex-col">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-cream text-primary border border-[#e8e0d5]"><Icon name={p.icon} className="h-5 w-5" /></div>
+                        <Badge tone="green">{p.status}</Badge>
+                      </div>
+                      <h3 className="mt-5 font-heading text-2xl text-primary-dark leading-tight group-hover:text-primary transition-colors">{p.title}</h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-muted flex-1">{p.summary}</p>
+                      <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-primary">View programme <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
+                    </div>
+                  </Link>
+                </InteractiveCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -53,7 +57,3 @@ export default function Programmes() {
     </>
   )
 }
-
-
-
-
